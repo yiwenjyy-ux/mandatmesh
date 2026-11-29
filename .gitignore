@@ -6,3 +6,4 @@ data/
 *.log
 # NEVER commit keys — test wallets live outside the repo:
 # ~/workspace/hsk-hackathon-private/wallets.json
+out/

@@ -1,0 +1,12 @@
+buyer 0x50Cd889188b82E907B6aA917791513a88a198A1B on chain 133: 479.99 tUSDC, 109.871580343970612988 tHSK
+mandate registered: 0x56534744ca160606123858dab754546b8276d9f2482f356d390e81a271096e43 (local id check: true)
+[buyer] mandate_issued {"mandateId":"0x56534744ca160606123858dab754546b8276d9f2482f356d390e81a271096e43","perTxCap":"50000","totalCap":"500000"}
+first request status: 402 (expect 402)
+payment requirements: {"scheme":"exact","network":"eip155:133","asset":"0xdc413625f9bbf464b0fe729fb209893d6f0f5a00","amount":"10000","payTo":"0x74a561A7A78A126e916e6B318E6212D9bfa63C64","maxTimeoutSeconds":120,"extra":{"name":"USD Coin","version":"2","mandateId":"0x56534744ca160606123858dab754546b8276d9f2482f356d390e81a271096e43","taskId":"signal-1795966506995"}}
+signal received: {"taskId":"signal-1795966506995","pair":"tHSK/tUSDC","refPrice":"2.040139","driftBps":-56,"direction":"SHORT","confidence":73,"venue":"MiniAMM (HSKSwap testnet adapter target)","issuedAt":"2026-11-29T15:35:16.441Z"}
+receipt: {"index":"1","settleTx":"0xa5880374656f3fc597ba03dcd9d44c54dcc907a6c0e6ff90b3cfb029dbd43d8f","receiptTx":"0x34f0ecf6375750b56ba6a61aa47c88375250d85e92ca9ad81f96608b0b386397"}
+[buyer] signal_received {"task":"signal-1795966506995","direction":"SHORT","settleTx":"0xa5880374656f3fc597ba03dcd9d44c54dcc907a6c0e6ff90b3cfb029dbd43d8f","receiptIndex":"1"}
+[buyer] trade_executed {"side":"SELL tHSK","amountIn":"9803251679762667202","quotedOut":"19745090","tx":"0xa74fb4d29bbf99cba475a0cdf038da118622fd8a54c0c63f578694ae2a46abe2"}
+SHORT: swapped 9.803251679762667202 tHSK -> ~19.74509 tUSDC (tx 0xa74fb4d29bbf99cba475a0cdf038da118622fd8a54c0c63f578694ae2a46abe2)
+buyer after: 499.72509 tUSDC, 100.068328664207945786 tHSK
+buyer agent run complete

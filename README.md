@@ -96,3 +96,5 @@ USDC/HSK, mandate registered, `402 → EIP-3009 → on-chain settlement
   see hackathon rules)
 
 Plan and judging mapping: `docs/PLAN.md` · Demo video outline: `docs/VIDEO_SCRIPT.md`
+· Submission copy (final, EN + ZH): `docs/SUBMISSION.md` · Demo video (1:55,
+1080p, burned-in EN subtitles): `out/mandatemesh-demo.mp4`

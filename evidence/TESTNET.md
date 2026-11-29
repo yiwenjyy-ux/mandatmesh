@@ -55,7 +55,21 @@ USDC/HSK. Buyer funded with 500 tUSDC + 100 tHSK, seller with 10 tUSDC.
   (trade) = **479.99 tUSDC**; 100 + 9.871580 = **109.871580 tHSK**; seller
   10 + 0.01 = **10.01 tUSDC**. Exact match.
 
-## Remaining native balances after the run
+## Round 3 (2026-11-29) — fresh loop recorded for the demo video
+
+A second full loop was run live on testnet for the video, this time taking the
+SHORT branch: mandate `0x56534744…6e43` → 402 → settlement
+[0xa5880374…d43d8f](https://testnet-explorer.hskchain.net/tx/0xa5880374656f3fc597ba03dcd9d44c54dcc907a6c0e6ff90b3cfb029dbd43d8f)
+(block 36389928, status OK) → receipt **#1**
+([0x34f0ecf6…6397](https://testnet-explorer.hskchain.net/tx/0x34f0ecf6375750b56ba6a61aa47c88375250d85e92ca9ad81f96608b0b386397))
+→ SHORT signal (drift −56 bps, confidence 73) → risk-capped sell
+9.803252 tHSK → 19.74509 tUSDC
+([0xa74fb4d2…abe2](https://testnet-explorer.hskchain.net/tx/0xa74fb4d29bbf99cba475a0cdf038da118622fd8a54c0c63f578694ae2a46abe2)).
+Reconciliation: buyer 479.99 − 0.01 + 19.74509 = **499.72509 tUSDC**,
+109.871580 − 9.803252 = **100.068329 tHSK** — exact. `receiptCount()` now
+returns **2**. Transcript: `evidence/testnet-demo-round3.log`.
+
+## Remaining native balances after round 2
 
 - deployer 0.08737 HSK · facilitator 0.09971 HSK · buyer 0.00989 HSK —
   enough headroom for many more demo runs; each faucet address can claim
