@@ -1,0 +1,22 @@
+{
+  "name": "mandatemesh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MandateMesh — HSP-style A2A payment rail + signal-buying trading agent for HSK Chain Horizon Hackathon",
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "deploy": "node scripts/deploy.js",
+    "demo:local": "node scripts/demo-local.js",
+    "seller": "node agents/seller/server.js",
+    "buyer": "node agents/buyer/agent.js",
+    "dashboard": "node dashboard/server.js"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "ganache": "^7.9.2",
+    "solc": "^0.8.28"
+  }
+}

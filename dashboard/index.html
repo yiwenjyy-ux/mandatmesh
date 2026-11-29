@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>MandateMesh — A2A Payment Rail Dashboard</title>
+<style>
+  body { font-family: ui-monospace, Menlo, monospace; background: #0b0e14; color: #d6deeb; margin: 2rem; }
+  h1 { font-size: 1.3rem; } h2 { font-size: 1rem; color: #82aaff; margin-top: 1.6rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .card { background: #11151f; border: 1px solid #1f2430; border-radius: 8px; padding: 1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+  td, th { border-bottom: 1px solid #1f2430; padding: 0.35rem 0.5rem; text-align: left; word-break: break-all; }
+  .ev { font-size: 0.8rem; white-space: pre-wrap; }
+  .amt { color: #addb67; } .dim { color: #697098; }
+</style>
+</head>
+<body>
+<h1>MandateMesh — Agent-to-Agent Payment Rail <span class="dim" id="chain"></span></h1>
+<div class="grid">
+  <div class="card"><h2>Agents &amp; Balances</h2><div id="balances"></div></div>
+  <div class="card"><h2>AMM Pool (tHSK / tUSDC)</h2><div id="amm"></div></div>
+  <div class="card"><h2>Contracts</h2><div id="contracts"></div></div>
+</div>
+<h2>On-chain Receipts (ReceiptRegistry)</h2>
+<div class="card"><table id="receipts"><tr><th>#</th><th>Task</th><th>Payer → Payee</th><th>Amount</th><th>Time</th></tr></table></div>
+<h2>Event Feed</h2>
+<div class="card ev" id="events"></div>
+<script>
+async function refresh() {
+  const s = await (await fetch('/api/state')).json();
+  document.getElementById('chain').textContent = `· chain ${s.chainId}`;
+  document.getElementById('balances').innerHTML =
+    `Buyer&nbsp;&nbsp;: ${s.balances.buyerUsd} tUSDC · ${s.balances.buyerHsk} tHSK<br>` +
+    `Seller&nbsp;: ${s.balances.sellerUsd} tUSDC<br><span class="dim">${s.agents.buyer}<br>${s.agents.seller}</span>`;
+  document.getElementById('amm').innerHTML =
+    `Reserves: ${s.amm.reserveA} tHSK / ${s.amm.reserveB} tUSDC<br>Spot: <span class="amt">${s.amm.spot}</span> USDC per HSK`;
+  document.getElementById('contracts').innerHTML = Object.entries(s.contracts).map(([k, v]) => `${k}: ${v}`).join('<br>');
+  document.getElementById('receipts').innerHTML =
+    '<tr><th>#</th><th>Task</th><th>Payer → Payee</th><th>Amount</th><th>Time</th></tr>' +
+    s.receipts.map(r => `<tr><td>${r.index}</td><td>${r.taskId.slice(0, 18)}…</td><td>${r.payer.slice(0, 10)}… → ${r.payee.slice(0, 10)}…</td><td class="amt">${r.amount} tUSDC</td><td>${r.timestamp}</td></tr>`).join('');
+  document.getElementById('events').textContent = s.events.map(e => `${e.ts} [${e.source}] ${e.type}`).join('\n');
+}
+refresh(); setInterval(refresh, 3000);
+</script>
+</body>
+</html>

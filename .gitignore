@@ -1,0 +1,9 @@
+node_modules/
+build/
+deployments/13337.json
+data/
+evidence/
+.env
+*.log
+# NEVER commit keys — test wallets live outside the repo:
+# ~/workspace/hsk-hackathon-private/wallets.json
