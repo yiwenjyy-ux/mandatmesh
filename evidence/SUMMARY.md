@@ -23,8 +23,8 @@ Key checkpoints from the successful run:
 - Balance reconciliation: buyer 500 - 0.01 (signal) - 20 (trade) = 479.99 tUSDC;
   100 + 9.871580 = 109.871580 tHSK. Matches on-chain reads exactly.
 
-Testnet status: NOT yet deployed — all 4 test wallets hold 0 HSK on chain 133
-(verified via eth_getBalance 2026-11-29); faucet claim needs a real browser
-(connect wallet at https://faucet.hsk.xyz). Deployer address to fund:
-0x9C9d2801F25fD61a77FB2d6afB243Ef05963D351 (facilitator
-0x346C4825cF86A277916e99bc328D4BB86C1dBc9A also needs gas for settlements).
+Testnet status: DEPLOYED + full loop re-run on chain 133 (2026-11-29,
+round 2) — see TESTNET.md in this folder for contract addresses, every
+key transaction hash with explorer links, and the balance reconciliation.
+Faucet actually dispenses 0.1 HSK/address/24h, which proved ample
+(1 gwei gas price; total run cost ≈ 0.013 HSK across all wallets).

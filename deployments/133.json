@@ -1,0 +1,19 @@
+{
+  "network": "hashkey-testnet",
+  "chainId": 133,
+  "rpc": "https://testnet.hsk.xyz",
+  "explorer": "https://testnet-explorer.hskchain.net",
+  "contracts": {
+    "TestUSD": "0xdc413625f9bbf464b0fe729fb209893d6f0f5a00",
+    "TestHSK": "0x440f6eb3734a6589daab2f5f90571824087c5694",
+    "ReceiptRegistry": "0x9127b5aa49096f721098653d0d6cf025a8a79796",
+    "MiniAMM": "0x87ce6928d9bfa7521bfe22ed943a5940b33d7192"
+  },
+  "agents": {
+    "deployer": "0x9C9d2801F25fD61a77FB2d6afB243Ef05963D351",
+    "buyer": "0x50Cd889188b82E907B6aA917791513a88a198A1B",
+    "seller": "0x74a561A7A78A126e916e6B318E6212D9bfa63C64",
+    "facilitator": "0x346C4825cF86A277916e99bc328D4BB86C1dBc9A"
+  },
+  "seededAt": "2026-11-29T15:31:03.938Z"
+}

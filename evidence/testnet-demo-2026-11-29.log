@@ -1,0 +1,20 @@
+=== BUYER AGENT (testnet chain 133) ===
+buyer 0x50Cd889188b82E907B6aA917791513a88a198A1B on chain 133: 500 tUSDC, 100 tHSK
+mandate registered: 0x5ac0b86a376bb81dcf719aa04648ff512cc9c8c52a30d5c8bc0cdeeddf710c16 (local id check: true)
+[buyer] mandate_issued {"mandateId":"0x5ac0b86a376bb81dcf719aa04648ff512cc9c8c52a30d5c8bc0cdeeddf710c16","perTxCap":"50000","totalCap":"500000"}
+first request status: 402 (expect 402)
+payment requirements: {"scheme":"exact","network":"eip155:133","asset":"0xdc413625f9bbf464b0fe729fb209893d6f0f5a00","amount":"10000","payTo":"0x74a561A7A78A126e916e6B318E6212D9bfa63C64","maxTimeoutSeconds":120,"extra":{"name":"USD Coin","version":"2","mandateId":"0x5ac0b86a376bb81dcf719aa04648ff512cc9c8c52a30d5c8bc0cdeeddf710c16","taskId":"signal-1795966290010"}}
+signal received: {"taskId":"signal-1795966290010","pair":"tHSK/tUSDC","refPrice":"2.000000","driftBps":48,"direction":"LONG","confidence":71,"venue":"MiniAMM (HSKSwap testnet adapter target)","issuedAt":"2026-11-29T15:31:38.189Z"}
+receipt: {"index":"0","settleTx":"0x45e1040b329c5b249119bf0f57e28a5db5020a4f3e3ec58218cb8a1b98abebfb","receiptTx":"0x84bdc5ee3867347eb661a18c3e885f2a0d9380fbe6b449f5b2d8b76e52391583"}
+[buyer] signal_received {"task":"signal-1795966290010","direction":"LONG","settleTx":"0x45e1040b329c5b249119bf0f57e28a5db5020a4f3e3ec58218cb8a1b98abebfb","receiptIndex":"0"}
+[buyer] trade_executed {"side":"BUY tHSK","amountIn":"20000000","quotedOut":"9871580343970612988","tx":"0xaa5b454d0d594ed3abb26df66cf78ab7f49b1bf2a11a34413823f79c5cd828b3"}
+LONG: swapped 20 tUSDC -> ~9.871580343970612988 tHSK (tx 0xaa5b454d0d594ed3abb26df66cf78ab7f49b1bf2a11a34413823f79c5cd828b3)
+buyer after: 479.99 tUSDC, 109.871580343970612988 tHSK
+buyer agent run complete
+
+=== SELLER SERVER + FACILITATOR (testnet chain 133) ===
+seller agent on http://127.0.0.1:4021 (chain 133, price 10000 atomic tUSDC)
+[seller] mandate_registered {"mandateId":"0x5ac0b86a376bb81dcf719aa04648ff512cc9c8c52a30d5c8bc0cdeeddf710c16","buyer":"0x50Cd889188b82E907B6aA917791513a88a198A1B","perTxCap":"50000","totalCap":"500000"}
+[seller] payment_required {"mandateId":"0x5ac0b86a376bb81dcf719aa04648ff512cc9c8c52a30d5c8bc0cdeeddf710c16","task":"signal-1795966290010","amount":"10000"}
+[facilitator] settled {"mandateId":"0x5ac0b86a376bb81dcf719aa04648ff512cc9c8c52a30d5c8bc0cdeeddf710c16","taskId":"0x7369676e616c2d31373935393636323930303130000000000000000000000000","amount":"10000","settleTx":"0x45e1040b329c5b249119bf0f57e28a5db5020a4f3e3ec58218cb8a1b98abebfb","receiptTx":"0x84bdc5ee3867347eb661a18c3e885f2a0d9380fbe6b449f5b2d8b76e52391583","receiptIndex":"0","block":"36389821"}
+[seller] signal_delivered {"task":"signal-1795966290010","direction":"LONG","settleTx":"0x45e1040b329c5b249119bf0f57e28a5db5020a4f3e3ec58218cb8a1b98abebfb"}

@@ -71,6 +71,15 @@ npm run dashboard       # http://127.0.0.1:4030
 - Everything runs on test tokens with no monetary value. Nothing in this
   repository touches mainnet funds.
 
+## Verified on HashKey Chain testnet (2026-11-29)
+
+Same full loop, live on chain 133: contracts deployed (TestUSD
+0xdc4136…5a00, TestHSK 0x440f6e…5694, ReceiptRegistry 0x9127b5…9796,
+MiniAMM 0x87ce69…7192), pool seeded at 2.00 USDC/HSK, mandate registered,
+`402 → EIP-3009 settlement (receipt #0) → LONG signal → risk-capped swap
+20 tUSDC → 9.8716 tHSK`, balances reconcile exactly. Transaction links and
+details: `evidence/TESTNET.md`; deployment record: `deployments/133.json`.
+
 ## Verified locally (2026-11-29)
 
 Full loop on a local chain: 4 contracts deployed, pool seeded at 2.00
